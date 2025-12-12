@@ -1,0 +1,35 @@
+{
+    "manifest_version": 3,
+    "name": "Threads Image CORS Fixer",
+    "version": "1.0",
+    "description": "Fixes broken images on Threads due to CORS/CORP policies.",
+    "permissions": [
+        "declarativeNetRequest"
+    ],
+    "host_permissions": [
+        "*://*.threads.net/*",
+        "*://*.threads.com/*",
+        "*://*.cdninstagram.com/*"
+    ],
+    "declarative_net_request": {
+        "rule_resources": [
+            {
+                "id": "ruleset_1",
+                "enabled": true,
+                "path": "rules.json"
+            }
+        ]
+    },
+    "content_scripts": [
+        {
+            "matches": [
+                "*://*.threads.net/*",
+                "*://*.threads.com/*"
+            ],
+            "js": [
+                "content.js"
+            ],
+            "run_at": "document_idle"
+        }
+    ]
+}
